@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Lumière — Modern Gastronomy, Midnight &amp; Gold</title>
+<meta name="description" content="Maison Lumière is a Michelin-starred gourmet restaurant where fire, patience and gold define the modern table.">
+<style>
+  :root{
+    --night:#0B1D32;
+    --night-2:#0E233C;
+    --night-3:#122A47;
+    --night-deep:#071222;
+    --gold:#E7C47D;
+    --gold-soft:#F2DCA8;
+    --gold-dim:#C9A65E;
+    --ink:#E9EDF3;
+    --muted:#9DB0C7;
+    --line:rgba(231,196,125,.18);
+    --serif:"Didot","Bodoni MT","Playfair Display","Georgia",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    --ease:cubic-bezier(.22,.61,.21,.99);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--night-deep);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--night-deep)}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--night-deep)}
+  ::-webkit-scrollbar-thumb{background:var(--night-3);border-radius:20px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  .gold{color:var(--gold)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;transition:.4s var(--ease);
+  }
+  nav.scrolled{background:rgba(7,18,34,.82);backdrop-filter:blur(14px);padding:14px 40px;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.14em;color:var(--ink)}
+  .brand b{color:var(--gold);font-weight:400}
+  .brand small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.34em;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;gap:36px}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;position:relative;opacity:.85;transition:.3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--gold);transition:.35s var(--ease)}
+  .nav-links a:hover{opacity:1;color:var(--gold)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{color:var(--gold)!important;border:1px solid var(--gold);padding:9px 20px;border-radius:2px;opacity:1!important}
+  .nav-cta::after{display:none}
+  .nav-cta:hover{background:var(--gold);color:var(--night-deep)!important}
+  .hamburger{display:none;background:none;border:0;cursor:pointer;z-index:70}
+  .hamburger span{display:block;width:26px;height:2px;background:var(--gold);margin:6px 0;transition:.3s}
+  #menu-toggle{display:none}
+  #menu-toggle:checked ~ .nav-links{transform:translateX(0);opacity:1;visibility:visible}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.04)}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 100%, rgba(7,18,34,.98) 0%, rgba(11,29,50,.55) 45%, rgba(11,29,50,.20) 75%, rgba(11,29,50,.45) 100%),
+      linear-gradient(180deg, rgba(7,18,34,.62) 0%, rgba(11,29,50,.12) 40%, rgba(7,18,34,.66) 78%, var(--night-deep) 100%);
+  }
+  .hero-sheen{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 32%, rgba(231,196,125,.12), transparent 70%);mix-blend-mode:screen}
+  .hero-inner{position:relative;z-index:5;padding:0 28px;transform:translateY(-2vh)}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.44em;text-transform:uppercase;color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:26px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .hero-title{
+    font-family:var(--serif);font-weight:400;line-height:1.02;
+    font-size:clamp(2.7rem,7vw,6rem);letter-spacing:.01em;color:var(--ink);
+    text-shadow:0 8px 40px rgba(0,0,0,.5);
+  }
+  .hero-title em{font-style:italic;color:var(--gold)}
+  .hero-sub{
+    max-width:640px;margin:26px auto 36px;color:var(--muted);
+    font-size:clamp(.95rem,1.5vw,1.1rem);font-weight:300;
+  }
+  .btn-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:.74rem;letter-spacing:.24em;
+    text-transform:uppercase;padding:17px 40px;border-radius:2px;transition:.35s var(--ease);position:relative;overflow:hidden;
+  }
+  .btn-gold{background:linear-gradient(120deg,var(--gold),#e5b562);color:var(--night-deep);font-weight:500;box-shadow:0 12px 34px rgba(231,196,125,.28)}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(231,196,125,.4);filter:brightness(1.05)}
+  .btn-ghost{border:1px solid rgba(231,196,125,.5);color:var(--gold-soft)}
+  .btn-ghost:hover{background:rgba(231,196,125,.08);border-color:var(--gold)}
+  .hero-scroll{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+    display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);
+    text-decoration:none;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;
+  }
+  .hero-scroll .line{width:1px;height:52px;background:linear-gradient(var(--gold),transparent);animation:scrollPulse 2.4s var(--ease) infinite}
+  @keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* gold particles / sparks */
+  .spark{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--gold-soft),rgba(231,196,125,0));pointer-events:none;animation:spark var(--d,6s) linear var(--dl,0s) infinite;opacity:0}
+  @keyframes spark{
+    0%{transform:translateY(0) scale(.4);opacity:0}
+    12%{opacity:var(--o,.7)}
+    55%{opacity:var(--o,.6)}
+    100%{transform:translateY(calc(var(--fall,40vh)*-1)) translateX(var(--drift,0)) scale(1);opacity:0}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;padding:130px 0;overflow:hidden}
+  .kicker{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+  .h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;color:var(--ink);margin-bottom:22px}
+  .lede{color:var(--muted);max-width:640px;font-weight:300}
+  .rule{width:70px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:38px 0}
+  .center{align-items:center}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(42px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+  .bg-veil{position:relative}
+  .bg-veil::before{content:"";position:absolute;left:50%;top:-20%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(circle,rgba(18,42,71,.55),transparent 70%);pointer-events:none}
+
+  /* chef */
+  .chef-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+  .chef-portrait{
+    position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px;
+    box-shadow:0 40px 80px rgba(0,0,0,.5);
+  }
+  .chef-frame{position:absolute;inset:0;border:1px solid var(--line);z-index:2}
+  .chef-frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(231,196,125,.28);pointer-events:none}
+  .chef-portrait .shadow{
+    position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,50,.15),rgba(7,18,34,.72));
+  }
+  .chef-badge{
+    position:absolute;bottom:22px;left:22px;z-index:3;background:rgba(7,18,34,.7);backdrop-filter:blur(8px);
+    border:1px solid var(--line);padding:14px 22px;font-family:var(--serif);color:var(--gold-soft);
+  }
+  .chef-badge .num{font-size:1.9rem;color:var(--gold);line-height:1}
+  .chef-badge .lbl{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);margin-top:5px}
+
+  /* plate SVG placeholders */
+  .plate-scene{position:relative;height:420px;margin-top:80px}
+  .plate{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);
+    width:min(58vw,340px);animation:float 7s ease-in-out infinite;
+  }
+  .plate.right{transform:translate(-38%,-42%) rotate(12deg) scale(.86);animation-delay:-3s;opacity:.9}
+  @keyframes float{0%,100%{transform:translate(-50%,-52%) rotate(-8deg)}50%{transform:translate(-50%,-47%) rotate(-8deg)}}
+  .plate.right{animation-name:floatR}
+  @keyframes floatR{0%,100%{transform:translate(-38%,-44%) rotate(12deg) scale(.86)}50%{transform:translate(-38%,-39%) rotate(12deg) scale(.86)}}
+
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:70px}
+  .value-card{
+    border:1px solid var(--line);padding:40px 32px;background:linear-gradient(180deg,rgba(18,42,71,.35),rgba(11,29,50,.25));
+    border-radius:3px;transition:.4s var(--ease);position:relative;overflow:hidden;
+  }
+  .value-card::before{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),transparent);transition:.45s var(--ease)}
+  .value-card:hover{transform:translateY(-6px);border-color:rgba(231,196,125,.4)}
+  .value-card:hover::before{width:100%}
+  .value-icon{width:48px;height:48px;margin-bottom:20px;color:var(--gold)}
+  .value-card h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:12px}
+  .value-card p{color:var(--muted);font-size:.92rem}
+
+  /* menu */
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:70px}
+  .course{
+    display:flex;gap:24px;align-items:flex-start;padding:26px 0;border-bottom:1px solid var(--line);position:relative;
+  }
+  .course:first-child{border-top:1px solid var(--line)}
+  .course-num{font-family:var(--serif);font-size:.85rem;color:var(--gold);opacity:.85;min-width:34px;padding-top:6px}
+  .course h4{font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--gold-soft);margin-bottom:6px}
+  .course .desc{color:var(--muted);font-size:.9rem;max-width:420px}
+  .note{color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;display:block}
+  .menu-side{margin-top:70px}
+  .menu-card{
+    background:linear-gradient(160deg,var(--night-2),var(--night-deep));
+    border:1px solid var(--line);border-radius:3px;padding:52px 44px;text-align:center;position:relative;
+  }
+  .menu-figure{color:var(--gold);font-family:var(--serif);font-size:3rem;line-height:1;margin:14px 0 6px}
+  .menu-price-note{color:var(--muted);font-size:.85rem}
+  .menu-divider{display:flex;align-items:center;gap:16px;color:var(--gold-dim);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin:26px 0}
+  .menu-divider::before,.menu-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* wine */
+  .wine-list{margin-top:60px}
+  .wine-row{
+    display:grid;grid-template-columns:1.3fr 2fr 1fr;gap:20px;align-items:baseline;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .wine-row .name{font-family:var(--serif);color:var(--gold-soft);font-size:1.1rem}
+  .wine-row .region{color:var(--muted);font-size:.82rem;letter-spacing:.05em}
+  .wine-row .dots{flex:1;border-bottom:1px dotted rgba(231,196,125,.35);align-self:center}
+  .wine-row .price{color:var(--gold);font-family:var(--serif);font-size:1.05rem;text-align:right}
+  .wine-serif{font-family:var(--serif);font-size:.9rem;color:var(--gold);letter-spacing:.18em}
+
+  /* private dining */
+  .private-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .private-art{position:relative;height:480px}
+  .private-ring{
+    position:absolute;inset:0;border:1px solid var(--line);border-radius:50%;transform:scale(.55);opacity:0;
+  }
+  .private-insignia{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+  .private-insignia svg{color:var(--gold);width:110px;height:110px;opacity:.9}
+  .features{list-style:none;margin:34px 0}
+  .features li{display:flex;gap:16px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(231,196,125,.1);color:var(--ink);font-weight:300}
+  .features li::before{content:"◆";color:var(--gold);font-size:.7rem;padding-top:8px}
+
+  /* reserve CTA */
+  .reserve-band{position:relative;background:var(--night);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reserve-band::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 100% at 50% 50%,rgba(231,196,125,.07),transparent 70%)}
+  .reserve-inner{position:relative;text-align:center;max-width:760px;margin:0 auto}
+
+  /* testimonials */
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:70px}
+  .t-card{border:1px solid var(--line);padding:42px 34px;border-radius:3px;background:linear-gradient(180deg,rgba(18,42,71,.3),transparent);position:relative}
+  .t-card .mark{font-family:var(--serif);font-size:3.4rem;color:var(--gold-dim);line-height:0;display:block;height:28px;margin-bottom:18px;opacity:.6}
+  .t-card p{color:var(--muted);font-size:.95rem;font-style:italic}
+  .t-card .who{color:var(--gold-soft);font-family:var(--serif);font-size:1rem;letter-spacing:.08em;margin-top:20px}
+  .t-card .stars{color:var(--gold);letter-spacing:4px;font-size:.85rem;margin-top:8px}
+  .sig{font-family:var(--serif);color:var(--ink);font-size:1.5rem;letter-spacing:.12em;margin-top:90px;opacity:.9}
+  .sig small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+
+  /* footer */
+  footer{background:var(--night-deep);border-top:1px solid var(--line);padding:80px 0 40px;position:relative}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px}
+  .foot-brand{font-family:var(--serif);color:var(--ink);font-size:1.4rem;letter-spacing:.1em;margin-bottom:16px}
+  .foot-brand b{color:var(--gold);font-weight:400}
+  .foot-about{color:var(--muted);font-size:.88rem;max-width:300px}
+  .foot-h{color:var(--gold);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}
+  .foot-links a,.foot-col li{display:block;color:var(--muted);text-decoration:none;font-size:.9rem;padding:5px 0;transition:.3s}
+  .foot-links a:hover{color:var(--gold)}
+  .foot-col ul{list-style:none}
+  .foot-col li{color:var(--muted)}
+  .foot-col li b{color:var(--gold-soft);font-weight:400;font-family:var(--serif)}
+  .foot-bottom{
+    border-top:1px solid rgba(231,196,125,.12);padding-top:30px;margin-top:20px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    color:var(--muted);font-size:.78rem;letter-spacing:.06em;
+  }
+  .foot-bottom .sp{color:var(--gold-dim)}
+  .clock-dot{color:var(--gold)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1024px){
+    .chef-grid,.private-grid,.menu-grid{grid-template-columns:1fr;gap:50px}
+    .value-grid,.quote-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:768px){
+    section{padding:90px 0}
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:78vw;max-width:340px;
+      background:rgba(7,18,34,.97);backdrop-filter:blur(16px);flex-direction:column;
+      justify-content:center;align-items:center;gap:30px;
+      transform:translateX(100%);opacity:0;visibility:hidden;transition:.45s var(--ease);z-index:65;
+    }
+    .hamburger{display:block}
+    .nav-cta{margin-top:10px}
+    .value-grid,.quote-grid{grid-template-columns:1fr}
+    .wine-row{grid-template-columns:1fr;gap:6px}
+    .wine-row .dots{display:none}
+    .wine-row .price{text-align:left}
+    .btn-row{flex-direction:column;width:100%}
+    .btn{width:100%;text-align:center}
+    .foot-grid{grid-template-columns:1fr}
+    .plate-scene,.private-art{height:320px}
+    .menu-side{margin-top:40px}
+    .foot-bottom{flex-direction:column;text-align:center}
+    nav,.nav.scrolled{padding:16px 22px}
+  }
+  @media(max-width:390px){
+    .wrap{padding:0 20px}
+    .hero-title{font-size:2.5rem}
+    nav,.nav.scrolled{padding:14px 18px}
+    .brand{font-size:1.1rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .hero-video{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="brand">MAISON<b>LUMIÈRE</b><small>Modern Gastronomy</small></a>
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </label>
+  <div class="nav-links">
+    <a href="#chef">The Chef</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#menu">Tasting Menu</a>
+    <a href="#wine">The Cellar</a>
+    <a href="#private">Private Dining</a>
+    <a href="#testimonials">Voices</a>
+    <a href="#reserve" class="nav-cta">Reserve</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <video class="hero-video" autoplay loop muted playsinline preload="auto"
+    poster="restaurant_29050.mp4" aria-label="Kitchen at Maison Lumière">
+    <source src="restaurant_29050.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-sheen"></div>
+  <!-- gold spark particles -->
+  <div class="spark" style="left:14%;top:22%;--d:7s;--dl:-1s;--o:.6;--fall:38vh;--drift:24px"></div>
+  <div class="spark" style="left:82%;top:30%;--d:9s;--dl:-4s;--o:.8;--fall:46vh;--drift:-30px"></div>
+  <div class="spark" style="left:30%;top:58%;--d:8s;--dl:-2s;--o:.5;--fall:40vh;--drift:16px"></div>
+  <div class="spark" style="left:66%;top:70%;--d:10s;--dl:-6s;--o:.7;--fall:50vh;--drift:-18px"></div>
+  <div class="spark" style="left:48%;top:40%;--d:6.5s;--dl:-3s;--o:.6;--fall:34vh;--drift:10px"></div>
+  <div class="spark" style="left:92%;top:55%;--d:8.5s;--dl:-5s;--o:.5;--fall:42vh;--drift:20px"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow">Since 2012 · One Michelin Star · Barcelona</p>
+    <h1 class="hero-title">Fire, Patience<br>&amp; <em>Gold</em> at the Table</h1>
+    <p class="hero-sub">Maison Lumière is a study in light and restraint — a tasting table where
+    char, smoke and quiet luxury meet beneath the city's night.</p>
+    <div class="btn-row">
+      <a href="#reserve" class="btn btn-gold">Reserve a Table</a>
+      <a href="#menu" class="btn btn-ghost">Discover the Menu</a>
+    </div>
+  </div>
+  <a href="#chef" class="hero-scroll"><span>Scroll</span><span class="line"></span></a>
+</header>
+
+<!-- CHEF -->
+<section id="chef" class="bg-veil">
+  <div class="wrap">
+    <div class="chef-grid">
+      <div class="chef-portrait reveal">
+        <div class="plate-scene" style="position:absolute;inset:0;margin:0;height:100%">
+          <!-- SVG plate placeholder -->
+          <svg class="plate" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" fill="#0E233C" stroke="#E7C47D" stroke-width="1.5" fill-opacity=".9"/>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#E7C47D" stroke-width=".6" stroke-opacity=".5"/>
+            <circle cx="100" cy="100" r="58" fill="#0B1D32" stroke="#E7C47D" stroke-width=".8" stroke-opacity=".7"/>
+            <circle cx="100" cy="100" r="34" fill="radial-gradient(circle,#F2DCA8,#0B1D32)" fill-opacity="0" stroke="#F2DCA8" stroke-width=".5" stroke-opacity=".6"/>
+            <ellipse cx="96" cy="94" rx="16" ry="8" fill="#F2DCA8" opacity=".85"/>
+            <circle cx="106" cy="104" r="10" fill="#C9A65E" opacity=".8"/>
+            <ellipse cx="90" cy="108" rx="10" ry="6" fill="#7A5C2E" opacity=".7"/>
+          </svg>
+          <svg class="plate right" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" fill="#0E233C" stroke="#E7C47D" stroke-width="1.5" fill-opacity=".85"/>
+            <circle cx="100" cy="100" r="60" fill="#122A47" stroke="#E7C47D" stroke-width=".6" stroke-opacity=".5"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#E7C47D" stroke-width=".4" stroke-opacity=".4"/>
+            <rect x="94" y="88" width="26" height="26" rx="3" fill="#0B2518" stroke="#3C7A52" stroke-width="1.2" transform="rotate(25 107 100)"/>
+            <circle cx="108" cy="100" r="5" fill="#7A5C2E"/>
+          </svg>
+        </div>
+        <div class="shadow"></div>
+        <div class="chef-frame"></div>
+        <div class="chef-badge"><span class="num">18</span><span class="lbl">Years at the flame</span></div>
+      </div>
+      <div>
+        <span class="kicker reveal">The Chef &amp; Kitchen</span>
+        <h2 class="h2 reveal d1">Chef Adrià Voss<br>&amp; the Brigade</h2>
+        <p class="lede reveal d2">Trained in the Basque hills and the seasonal cellars of northern
+        Italy, Chef Adrià Voss composes a kitchen of quiet urgency — the hot breath of the wood fire,
+        the snap of cold sous-vide, the last flicker of burnt butter over pearl-white plates.</p>
+        <div class="rule reveal d2"></div>
+        <p class="lede reveal d2" style="margin-bottom:22px">Fourteen cooks, one fire. Every evening the
+        brigade moves in choreographed silence across six stations, transforming foraged, sea-bred and
+        garden-tended produce into a single continuous story told over nine courses.</p>
+        <p class="lede reveal d3" style="color:var(--gold-soft)">"We do not plate food. We compose light
+        around it." <span style="color:var(--muted)">— Adrià Voss</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy" class="bg-veil" style="background:linear-gradient(180deg,transparent,rgba(11,29,50,.35),transparent)">
+  <div class="wrap center" style="text-align:center">
+    <span class="kicker reveal">Philosophy</span>
+    <h2 class="h2 reveal d1">Restraint as a<br>form of <em class="gold">Luxury</em></h2>
+    <p class="lede reveal d2" style="margin:0 auto">Luxury is not abundance. It is the exact amount needed
+    and nothing more — one ember where another might place a blaze. Our menu changes with the moon, the
+    tide and the first frost, anchored by principles written on the kitchen wall in gold leaf.</p>
+    <div class="rule reveal d2" style="margin:38px auto"></div>
+    <div class="value-grid">
+      <div class="value-card reveal">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M12 3c2 3 5 4.5 8 4.5-.5 6-3 10-8 12.5C7.5 17.5 4.5 14 4 7.5 7 7.5 10 6 12 3Z"/>
+          <path d="M12 3v17"/>
+        </svg>
+        <h3>Fire First</h3>
+        <p>An open kitchen, a single olive-and-oak ember. Every course passes beneath it — char and
+        patience become our principal seasoning.</p>
+      </div>
+      <div class="value-card reveal d1">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
+        </svg>
+        <h3>Season &amp; Sea</h3>
+        <p>Foraged, line-caught and garden-tended produce sourced within a two-hundred kilometre
+        radius of the dining room door.</p>
+      </div>
+      <div class="value-card reveal d2">
+        <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M12 2v20M5 5l14 14M5 19L19 5"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3>Economy of Taste</h3>
+        <p>Three perfect elements on a plate, never five. What is subtracted is as deliberate as
+        what is presented.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASTING MENU -->
+<section id="menu" class="bg-veil">
+  <div class="wrap">
+    <span class="kicker reveal">The Tasting Menu</span>
+    <h2 class="h2 reveal d1">Nine Courses of the Night</h2>
+    <p class="lede reveal d2">A single continuous menu, composed each evening around the dawn's catch
+    and the garden's first hours. The sequence below is a window — the true menu is written daily.</p>
+
+    <div class="menu-grid">
+      <div>
+        <div class="course reveal">
+          <span class="course-num">01</span>
+          <div><h4>Sea Urchin &amp; Smoked Custard</h4>
+            <p class="desc">Hokkaido uni on a cold custard of brown butter, brined lemon, and a veil of
+            wood-smoke poured tableside.</p>
+            <span class="note">Cold · Fire-kissed</span></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">02</span>
+          <div><h4>Charred Scallop, Sea Herbs</h4>
+            <p class="desc">Diver scallop seared over ember, dressed in samphire oil and the faint salt of
+            Atlantic foam.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">03</span>
+          <div><h4>Black Garlic Croquette</h4>
+            <p class="desc">Velvet of blackened garlic and aged Idiazabal, cracked at the table to release
+            a gold torrent of marrow.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">04</span>
+          <div><h4>Ember Potato, Oscietra Caviar</h4>
+            <p class="desc">Baked in ash, whipped with cultured cream, crowned with caviar and chive
+            blossom — char meets pearl.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">05</span>
+          <div><h4>Bresse Pigeon, Black Truffle</h4>
+            <p class="desc">Roasted over vine cuttings, lacquered with aged sherry, finished tableside
+            with Périgord truffle shavings.</p>
+            <span class="note">Main of the Night</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="course reveal">
+          <span class="course-num">06</span>
+          <div><h4>Saffron Custard, Almond</h4>
+            <p class="desc">A warm pause between ember and sweet — Catalan saffron, toasted almond and a
+            single drop of olive gold.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">07</span>
+          <div><h4>Burnt Honey &amp; White Chocolate</h4>
+            <p class="desc">Caramelised mountain honey over a snow of white chocolate, frozen on a stone
+            from the Pyrenees.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">08</span>
+          <div><h4>Almond &amp; Bergamot</h4>
+            <p class="desc">A pale, perfumed close — silken almond cream, bergamot oil and a shard of
+            crystallised gold.</p></div>
+        </div>
+        <div class="course reveal">
+          <span class="course-num">09</span>
+          <div><h4>Petits Fours &amp; Night Tea</h4>
+            <p class="desc">A final ceremony of lavender tuiles, candied violet and a single dark chocolate
+            studded with fleur de sel.</p></div>
+        </div>
+
+        <div class="menu-side reveal">
+          <div class="menu-card">
+            <span class="kicker">The Signature</span>
+            <div class="menu-figure">€245</div>
+            <p class="menu-price-note">Nine courses · paired with seven wines</p>
+            <div class="menu-divider">or</div>
+            <span class="kicker">Grand Pairing</span>
+            <div class="menu-figure">€395</div>
+            <p class="menu-price-note">Twenty-one glasses · cellar reserve allocations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINE LIST -->
+<section id="wine" style="background:linear-gradient(180deg,transparent,rgba(11,29,50,.45),transparent)">
+  <div class="wrap">
+    <span class="kicker reveal">The Cellar</span>
+    <h2 class="h2 reveal d1">Wine List &amp;<br>Reserve Allocations</h2>
+    <p class="lede reveal d2">Over seven hundred references in a candle-lit cellar — Old World in
+    spirit, with a restless eye toward the natural estates of the Mediterranean. Sommelier Elena Ruiz
+    curates each pairing as a counter-melody to the kitchen's fire.</p>
+    <div class="wine-list">
+      <div class="wine-row reveal"><span class="name">Domaine de la Romanée-Conti</span><span class="region">Vosne-Romanée, Burgundy</span><span class="dots"></span><span class="price">€1 900</span></div>
+      <div class="wine-row reveal"><span class="name">Comtes de Champagne</span><span class="region">Blanc de Blancs, Taittinger</span><span class="dots"></span><span class="price">€380</span></div>
+      <div class="wine-row reveal"><span class="name">Clos d'Ange</span><span class="region">Old-wine Garnacha · Priorat</span><span class="dots"></span><span class="price">€120</span></div>
+      <div class="wine-row reveal"><span class="name">Ritza Reserve Magnum</span><span class="region">Pinot Noir · Sonoma Coast</span><span class="dots"></span><span class="price">€240</span></div>
+      <div class="wine-row reveal"><span class="name">Quintarelli 'Rosso'</span><span class="region">Valpolicella, Veneto</span><span class="dots"></span><span class="price">€310</span></div>
+    </div>
+    <p class="wine-serif reveal" style="margin-top:34px">"Wine is the memory of the year. We pour memories." — Elena Ruiz, Sommelier</p>
+  </div>
+</section>
+
+<!-- PRIVATE DINING -->
+<section id="private" class="bg-veil">
+  <div class="wrap">
+    <div class="private-grid">
+      <div>
+        <span class="kicker reveal">Private Dining</span>
+        <h2 class="h2 reveal d1">The Golden Vault</h2>
+        <p class="lede reveal d2">Eighteen seats, one long walnut table, a fire of its own. The Golden
+        Vault hosts dinners that are never repeated — bespoke menus crafted with the chef, candlelight
+        measured by the hour, and a cellar opened without constraint.</p>
+        <ul class="features">
+          <li class="reveal">Bespoke nine-to-fourteen course menus, co-composed with Chef Voss</li>
+          <li class="reveal">Dedicated sommelier, reserve cellar and rare allocation pours</li>
+          <li class="reveal">Six to eighteen guests, luncheons through after-midnight dinners</li>
+          <li class="reveal">Discreet service · valet · private entrance on Carrer de la Llum</li>
+        </ul>
+        <a href="#reserve" class="btn btn-gold reveal d1">Request the Vault</a>
+      </div>
+      <div class="private-art reveal d1">
+        <div class="private-ring"></div>
+        <div class="private-insignia">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M32 4 38 26 58 20 40 38 54 56 32 44 10 56 24 38 6 20 26 26Z"/>
+            <circle cx="32" cy="32" r="12"/>
+            <path d="M32 8v6M32 50v6M9 20l5 3M50 41l5 3M55 20l-5 3M14 41l-5 3"/>
+          </svg>
+          <div class="h2" style="font-size:1.4rem;margin:16px 0 0;color:var(--gold-soft)">Le Caveau<br>d'Or</div>
+          <p class="menu-price-note" style="margin-top:12px">Eighteen seats · Private fire<br>Carrer de la Llum, by appointment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE CTA -->
+<section id="reserve" class="reserve-band">
+  <div class="wrap">
+    <div class="reserve-inner">
+      <span class="kicker reveal">Reservations</span>
+      <h2 class="h2 reveal d1">Your Seat at the<br><em class="gold">Ember</em></h2>
+      <p class="lede reveal d2" style="margin:0 auto 26px">The dining room opens two evenings each day.
+      Reservations release on the first of every month. An ante-room aperitif, lit low, greets every guest.</p>
+      <div class="btn-row reveal d1">
+        <a href="tel:+34933001234" class="btn btn-gold">Book Now</a>
+        <a href="#top" class="btn btn-ghost">Revisit the Menu</a>
+      </div>
+      <p class="menu-price-note reveal d2" style="margin-top:20px">Open Tue–Sat · 19:00 &amp; 21:30<br>
+      Passeig de l'Observatori 4, 08003 Barcelona</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="bg-veil">
+  <div class="wrap">
+    <span class="kicker reveal" style="text-align:center;display:block">Voices</span>
+    <h2 class="h2 reveal d1" style="text-align:center">What the Guests Say</h2>
+    <div class="quote-grid">
+      <div class="t-card reveal">
+        <span class="mark">"</span>
+        <p>A meal that felt like a single held breath. The pigeon over ash is the finest plate in Europe.</p>
+        <div class="who">Marguerite Delacroix</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="t-card reveal d1">
+        <span class="mark">"</span>
+        <p>The quietest, most luxurious room in the city. Chef Voss writes fire like poetry.</p>
+        <div class="who">Ivan Soler</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="t-card reveal d2">
+        <span class="mark">"</span>
+        <p>We took the Golden Vault for an anniversary. It will never be repeated, and neither will we.</p>
+        <div class="who">Camille &amp; Jonas</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="sig reveal">Maison <em class="gold">Lumière</em><br>
+      <small>One Star · Guide 2025 · Best Modern Table, Iberia</small></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">MAISON<b>LUMIÈRE</b></div>
+        <p class="foot-about">A modern gastronomic house beneath the Barcelona sky — fire, patience and
+        gold, served nightly since 2012.</p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Explore</div>
+        <div class="foot-links">
+          <a href="#chef">The Chef</a>
+          <a href="#menu">Tasting Menu</a>
+          <a href="#wine">Wine Cellar</a>
+          <a href="#private">Private Dining</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Visit</div>
+        <ul>
+          <li><b>Passeig de l'Observatori 4</b></li>
+          <li>08003 Barcelona, Spain</li>
+          <li>+34 933 00 12 34</li>
+          <li><b>hello@maisonlumiere.io</b></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Hours</div>
+        <ul>
+          <li>Tue–Sat · <b>19:00</b> &amp; <b>21:30</b></li>
+          <li>Golden Vault · <b>by arrangement</b></li>
+          <li class="clock-dot" style="margin-top:10px">● Open for dinner this evening</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Maison Lumière · All rights reserved</span>
+      <span>Designed &amp; artisan-printed by <span class="sp">SolutionPartner</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      a.addEventListener('click', function(){ document.getElementById('menu-toggle').checked = false; });
+    });
+
+    // nav scroll style
+    var nav = document.getElementById('nav');
+    function onScrollNav(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScrollNav, {passive:true});
+    onScrollNav();
+
+    // hero parallax (gentle translate)
+    var hero = document.querySelector('.hero-inner');
+    var heroVideo = document.querySelector('.hero-video');
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(y < window.innerHeight){
+        hero.style.transform = 'translateY(' + (y * 0.18) + 'px)';
+        hero.style.opacity = Math.max(0, 1 - y/ (window.innerHeight*0.85));
+      }
+    }, {passive:true});
+
+    // scroll reveal via IntersectionObserver
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+    // decorative private ring pulse
+    var ring = document.querySelector('.private-ring');
+    if(ring){
+      setInterval(function(){
+        ring.style.transition='transform 6s ease, opacity 6s ease';
+        ring.style.transform='scale(1)';
+        ring.style.opacity='.14';
+      }, 600);
+    }
+  })();
+</script>
+</body>
+</html>
